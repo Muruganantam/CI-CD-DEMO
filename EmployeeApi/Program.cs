@@ -33,14 +33,14 @@ app.MapGet("/employees/{id}", (int id) =>
 // });
 
 // PUT (update) - NEW
-app.MapPut("/employees/{id}", (int id, Employee updated) =>
-{
-    var index = employees.FindIndex(e => e.Id == id);
-    if (index == -1) return Results.NotFound();
+// app.MapPut("/employees/{id}", (int id, Employee updated) =>
+// {
+//     var index = employees.FindIndex(e => e.Id == id);
+//     if (index == -1) return Results.NotFound();
 
-    employees[index] = updated with { Id = id };
-    return Results.Ok(employees[index]);
-});
+//     employees[index] = updated with { Id = id };
+//     return Results.Ok(employees[index]);
+// });
 
 // DELETE
 app.MapDelete("/employees/{id}", (int id) =>
