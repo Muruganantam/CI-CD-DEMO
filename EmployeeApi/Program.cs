@@ -17,7 +17,7 @@ var employees = new List<Employee>
 app.MapGet("/", () => "Employee API running");
 
 // GET all
-app.MapGet("/employees", () => employees);
+//app.MapGet("/employees", () => employees);
 
 // GET by id
 app.MapGet("/employees/{id}", (int id) =>
