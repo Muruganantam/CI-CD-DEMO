@@ -26,11 +26,11 @@ app.MapGet("/employees/{id}", (int id) =>
         : Results.NotFound());
 
 // POST
-app.MapPost("/employees", (Employee emp) =>
-{
-    employees.Add(emp);
-    return Results.Created($"/employees/{emp.Id}", emp);
-});
+// app.MapPost("/employees", (Employee emp) =>
+// {
+//     employees.Add(emp);
+//     return Results.Created($"/employees/{emp.Id}", emp);
+// });
 
 // PUT (update) - NEW
 app.MapPut("/employees/{id}", (int id, Employee updated) =>
