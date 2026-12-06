@@ -16,23 +16,33 @@ var employees = new List<Employee>
 
 app.MapGet("/", () => "Employee API running");
 
-// Existing: GET all
+// GET all
 app.MapGet("/employees", () => employees);
 
-// Existing: GET by id
+// GET by id
 app.MapGet("/employees/{id}", (int id) =>
     employees.FirstOrDefault(e => e.Id == id) is { } emp
         ? Results.Ok(emp)
         : Results.NotFound());
 
-// Existing: POST
+// POST
 app.MapPost("/employees", (Employee emp) =>
 {
     employees.Add(emp);
     return Results.Created($"/employees/{emp.Id}", emp);
 });
 
-// Existing: DELETE
+// PUT (update) - NEW
+app.MapPut("/employees/{id}", (int id, Employee updated) =>
+{
+    var index = employees.FindIndex(e => e.Id == id);
+    if (index == -1) return Results.NotFound();
+
+    employees[index] = updated with { Id = id };
+    return Results.Ok(employees[index]);
+});
+
+// DELETE
 app.MapDelete("/employees/{id}", (int id) =>
 {
     var emp = employees.FirstOrDefault(e => e.Id == id);
@@ -42,7 +52,7 @@ app.MapDelete("/employees/{id}", (int id) =>
     return Results.NoContent();
 });
 
-// NEW 1: Department wise employees
+// Department wise
 app.MapGet("/employees/department/{dept}", (string dept) =>
 {
     var result = employees
@@ -51,8 +61,17 @@ app.MapGet("/employees/department/{dept}", (string dept) =>
     return Results.Ok(result);
 });
 
-// NEW 2: Total employee count
+// Total count
 app.MapGet("/employees/count", () => Results.Ok(new { total = employees.Count }));
+
+// Search by name - NEW
+app.MapGet("/employees/search", (string name) =>
+{
+    var result = employees
+        .Where(e => e.Name.Contains(name, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+    return Results.Ok(result);
+});
 
 app.Run();
 
