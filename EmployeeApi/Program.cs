@@ -25,22 +25,22 @@ app.MapGet("/employees/{id}", (int id) =>
         ? Results.Ok(emp)
         : Results.NotFound());
 
-// POST
-// app.MapPost("/employees", (Employee emp) =>
-// {
-//     employees.Add(emp);
-//     return Results.Created($"/employees/{emp.Id}", emp);
-// });
+//POST
+app.MapPost("/employees", (Employee emp) =>
+{
+    employees.Add(emp);
+    return Results.Created($"/employees/{emp.Id}", emp);
+});
 
 // PUT (update) - NEW
-// app.MapPut("/employees/{id}", (int id, Employee updated) =>
-// {
-//     var index = employees.FindIndex(e => e.Id == id);
-//     if (index == -1) return Results.NotFound();
+app.MapPut("/employees/{id}", (int id, Employee updated) =>
+{
+    var index = employees.FindIndex(e => e.Id == id);
+    if (index == -1) return Results.NotFound();
 
-//     employees[index] = updated with { Id = id };
-//     return Results.Ok(employees[index]);
-// });
+    employees[index] = updated with { Id = id };
+    return Results.Ok(employees[index]);
+});
 
 // DELETE
 app.MapDelete("/employees/{id}", (int id) =>
