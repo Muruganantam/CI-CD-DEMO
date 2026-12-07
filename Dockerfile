@@ -1,31 +1,27 @@
-cd /workspaces/CI-CD-DEMO
-
-cat > Dockerfile << 'EOF'
-# Stage 1: build the app using the .NET 10 SDK
+# Stage 1: App-a build panni publish pannum (.NET 10 SDK box)
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
-# Working folder inside the container
+# Container-la work folder
 WORKDIR /src
 
-# Copy the EmployeeApi folder into the container
+# EmployeeApi folder-a container-kulla copy pannum
 COPY EmployeeApi/ ./EmployeeApi/
 
-# Build and publish in Release mode into /out
+# App-a Release mode-la publish pannum, output /out-la varum
 RUN dotnet publish EmployeeApi/EmployeeApi.csproj -c Release -o /out
 
-# Stage 2: small runtime-only image (no SDK)
+# Stage 2: Final chinna box (run mattum panna podhum, SDK illa)
 FROM mcr.microsoft.com/dotnet/aspnet:10.0
 
-# Working folder for the running app
+# App run aagura folder
 WORKDIR /app
 
-# Copy only the published files from stage 1
+# Build stage-la publish aana files-a copy pannum
 COPY --from=build /out .
 
-# Listen on all network addresses, port 8080
+# App port 8080-la listen pannanum (Render-ku idhu thevai)
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080
 
-# Start the app when the container starts
+# Container start aagum pothu EmployeeApi.dll run aagum
 ENTRYPOINT ["dotnet", "EmployeeApi.dll"]
-EOF
